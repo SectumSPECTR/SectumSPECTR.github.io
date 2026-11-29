@@ -3,11 +3,10 @@
    ========================================================================== */
 
 :root {
-  /* Color Palette — Warm Sandy Beige, Parchment & Rich Brown */
-  --bg-dark: #f6efe5;
+  /* Color Palette — Warm Beige, Cream & Peony Pink */
   --bg-page: #f6efe5;
-  --bg-card: rgba(255, 252, 247, 0.90);
-  --bg-card-inner: rgba(245, 237, 225, 0.75);
+  --bg-card: rgba(255, 249, 240, 0.90);
+  --bg-card-inner: rgb(250, 238, 238, 0.5);
   --bg-card-hover: rgba(240, 230, 216, 0.95);
 
   --accent-gold: #b37e33;
@@ -55,7 +54,7 @@
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: var(--bg-dark);
+  background-color: var(--bg-page);
   background-image:
     radial-gradient(at 0% 0%, rgba(240, 226, 206, 0.6) 0px, transparent 50%),
     radial-gradient(at 100% 100%, rgba(235, 216, 190, 0.6) 0px, transparent 50%);
@@ -161,6 +160,8 @@ body {
 }
 
 .card-wrapper {
+  position: relative;
+  isolation: isolate;
   background: var(--bg-card);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
@@ -174,6 +175,28 @@ body {
   display: flex;
   flex-direction: column;
   gap: 28px;
+}
+
+.card-wrapper::before,
+.card-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: url('./assets/peony-watercolor.webp') left -28px top -24px / clamp(215px, 69%, 355px) auto no-repeat;
+  -webkit-mask-image: linear-gradient(to right, #000 18%, transparent 62%);
+  mask-image: linear-gradient(to right, #000 18%, transparent 62%);
+}
+
+.card-wrapper::before {
+  opacity: 0.68;
+}
+
+.card-wrapper::after {
+  opacity: 0.36;
+  transform: rotate(180deg);
 }
 
 /* ==========================================================================
@@ -233,37 +256,55 @@ body {
 
 .profile-name {
   margin-bottom: 8px;
-  line-height: 1.15;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+}
+
+.profile-name-base,
+.profile-name-accent {
+  color: var(--text-main);
+  background: linear-gradient(180deg, #2b180d 0%, #4a2c17 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .profile-name-base {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
-  font-size: 1.7rem;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  color: var(--text-main);
-  background: linear-gradient(180deg, #2b180d 0%, #4a2c17 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+}
+
+.profile-name-workshop {
+  font-size: clamp(1.615rem, 5.78vw, 2.21rem);
+  line-height: 1.05;
+}
+
+.profile-name-workshop::after {
+  content: '';
+  display: block;
+  width: 86%;
+  height: 8px;
+  margin: 8px auto 2px;
+  border-top: 2px solid var(--accent-gold);
+  border-radius: 50%;
+}
+
+.profile-name-author {
+  font-size: clamp(0.9775rem, 3.655vw, 1.3175rem);
+  line-height: 1.25;
 }
 
 .profile-name-accent {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  margin-top: 2px;
+  /* Leave room for strokes outside the line box when clipping the gradient. */
+  padding: 0.16em 0.12em;
+  font-family: var(--font-serif);
   font-style: italic;
   font-weight: 700;
-  font-size: 2.35rem;
-  letter-spacing: 0.02em;
-  color: var(--text-main);
-  background: linear-gradient(180deg, #2b180d 0%, #4a2c17 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-  white-space: nowrap;
+  font-size: clamp(1.875rem, 7.5vw, 3.05rem);
+  line-height: 1.25;
 }
 
 .profile-tagline {
@@ -710,14 +751,6 @@ body {
     margin-bottom: 16px;
   }
 
-  .profile-name-base {
-    font-size: 1.45rem;
-  }
-
-  .profile-name-accent {
-    font-size: 2.05rem;
-  }
-
   .profile-tagline {
     font-size: 0.84rem;
   }
@@ -785,14 +818,6 @@ body {
   .avatar-container {
     width: 96px;
     height: 96px;
-  }
-
-  .profile-name-base {
-    font-size: 1.25rem;
-  }
-
-  .profile-name-accent {
-    font-size: 1.75rem;
   }
 
   .features-grid {
