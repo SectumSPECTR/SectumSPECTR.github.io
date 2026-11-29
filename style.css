@@ -27,6 +27,7 @@
   --color-max: #0360d9;
   --color-instagram: #c7295f;
   --color-vk: #1e70d4;
+  --color-gemspace: #fe4438;
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -564,6 +565,17 @@ body {
 .link-vk:hover .btn-icon,
 .link-vk:active .btn-icon {
   background: var(--color-vk);
+  color: #fff;
+}
+
+.link-gemspace .btn-icon {
+  color: var(--color-gemspace);
+  background: rgba(254, 68, 56, 0.14);
+}
+
+.link-gemspace:hover .btn-icon,
+.link-gemspace:active .btn-icon {
+  background: var(--color-gemspace);
   color: #fff;
 }
 
